@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover: aproveita a tela inteira em celulares com notch -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>Reino de Auren — RPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       CANVAS PRINCIPAL DO JOGO
+       Todo o mundo (mapa, jogador, monstros) é desenhado aqui.
+       O tamanho real é ajustado via JavaScript conforme a tela.
+       ============================================================ -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- ============================================================
+       HUD SUPERIOR — informações do personagem
+       Fica em HTML (fora do canvas) para facilitar o toque
+       e manter texto sempre nítido em qualquer resolução.
+       ============================================================ -->
+  <div id="hud-top">
+    <div id="hud-avatar">
+      <!-- Mini retrato do personagem (desenhado via canvas pequeno) -->
+      <canvas id="avatarCanvas" width="48" height="48"></canvas>
+      <div id="hud-level">Nv 1</div>
+    </div>
+    <div id="hud-bars">
+      <div class="hud-name-row">
+        <span id="hud-name">Aventureiro</span>
+        <span id="hud-map-name">Cidade de Auren</span>
+      </div>
+      <!-- Barra de HP (vida) -->
+      <div class="bar bar-hp">
+        <div class="bar-fill" id="hp-fill"></div>
+        <span class="bar-text" id="hp-text">100 / 100</span>
+      </div>
+      <!-- Barra de MP (mana) -->
+      <div class="bar bar-mp">
+        <div class="bar-fill" id="mp-fill"></div>
+        <span class="bar-text" id="mp-text">50 / 50</span>
+      </div>
+      <!-- Barra de EXP (experiência) -->
+      <div class="bar bar-xp">
+        <div class="bar-fill" id="xp-fill"></div>
+        <span class="bar-text" id="xp-text">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CONTROLES TÁTEIS (aparecem apenas em telas de toque)
+       ============================================================ -->
+
+  <!-- Joystick virtual: base fixa + alavanca que segue o dedo -->
+  <div id="joystick-zone">
+    <div id="joystick-base">
+      <div id="joystick-stick"></div>
+    </div>
+  </div>
+
+  <!-- Botões de ação do lado direito -->
+  <div id="action-buttons">
+    <!-- Botões de habilidade (serão ativados nas próximas etapas) -->
+    <button class="btn-skill btn-locked" id="btn-skill-3" aria-label="Habilidade 3">🔒</button>
+    <button class="btn-skill btn-locked" id="btn-skill-2" aria-label="Habilidade 2">🔒</button>
+    <button class="btn-skill btn-locked" id="btn-skill-1" aria-label="Habilidade 1">🔒</button>
+    <!-- Botão principal de ataque -->
+    <button id="btn-attack" aria-label="Atacar">⚔️</button>
+  </div>
+
+  <!-- ============================================================
+       MENU INFERIOR — atalhos (inventário, personagem, mapa...)
+       Nesta etapa os botões existem mas abrem painéis "em breve".
+       ============================================================ -->
+  <div id="hud-bottom">
+    <button class="btn-menu" data-panel="character">👤<span>Herói</span></button>
+    <button class="btn-menu" data-panel="inventory">🎒<span>Bolsa</span></button>
+    <button class="btn-menu" data-panel="quests">📜<span>Missões</span></button>
+    <button class="btn-menu" data-panel="map">🗺️<span>Mapa</span></button>
+    <button class="btn-menu" data-panel="settings">⚙️<span>Opções</span></button>
+  </div>
+
+  <!-- ============================================================
+       PAINEL GENÉRICO (placeholder das próximas etapas)
+       ============================================================ -->
+  <div id="panel-overlay" class="hidden">
+    <div id="panel-box">
+      <div id="panel-title">Painel</div>
+      <div id="panel-content">Em breve nas próximas etapas!</div>
+      <button id="panel-close">Fechar</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCRIPTS — a ordem importa!
+       config → map → player → ui → main
+       ============================================================ -->
+  <script src="config.js"></script>
+  <script src="map.js"></script>
+  <script src="player.js"></script>
+  <script src="ui.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
